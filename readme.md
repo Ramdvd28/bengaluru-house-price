@@ -41,5 +41,18 @@ Cross-validation R2 (3 folds, training data): Linear 0.710, tuned Random Forest 
 - Outliers were cut with a global percentile rule; cutting per location would be better.
 - The best forest settings (max_depth=10, min_samples_leaf=2) sat at the edge of the tuning grid, so a wider grid might do better.
 
+## Extra experiments
+
+**Log-target model (log price and log sqft).**
+RMSE 81.2, MAE 28.7, R² 0.54.
+The MAE is better than Linear Regression (31.8), but RMSE and R² are worse.
+The model predicts percentage errors well on normal houses. On a few very expensive houses, `exp` turns a 2x error into a huge rupee miss, and RMSE squares it. So Linear Regression stays the best overall model.
+
+**Wider Random Forest grid.**
+Grid: `max_depth` [6, 8, 10, 12], `min_samples_leaf` [1, 2, 3].
+Best: `max_depth=12`, `min_samples_leaf=1`.
+CV R² 0.754, test R² 0.70, RMSE 65.7, MAE 28.9.
+Train R² is 0.91, so the forest overfits. More tuning barely changed the test score, so better features matter more than a wider grid.
+
 ## Tech
 Python, pandas, NumPy, scikit-learn, Jupyter Notebook.
